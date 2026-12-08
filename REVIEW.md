@@ -11,9 +11,11 @@ README.md explains the architecture; these rules say what a review must check.
   - `strip.numPixels()`, never `NUM_LEDS`;
   - no colour read-back with `getPixelColor()` (lossy with `setBrightness()`).
 - Integer overflow or truncation in `uint8_t`/`uint16_t` arithmetic, including colour math.
-- Time comparisons with `millis()` use unsigned subtraction, so they survive the wrap.
+- Time comparisons survive the `millis()` wrap: `millis() - start >= interval` for intervals,
+  `(int32_t)(now - deadline) < 0` for deadlines (as in `src/runner.h`); never compare raw
+  timestamps.
 - No heap allocation or `String` in the per-frame path; static arrays have enforced bounds.
-- Division or modulo by `numPixels()` or any value that can be 0.
+- Division or modulo by a value that can be 0. `strip.numPixels()` is fine (`NUM_LEDS` > 0).
 - README tables match every knob, default or program that the PR adds or changes.
 
 ## Do not report
