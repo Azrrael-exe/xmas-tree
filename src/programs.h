@@ -7,3 +7,4 @@
 uint16_t rainbow(Adafruit_NeoPixel& strip, uint32_t frame);
 uint16_t battle(Adafruit_NeoPixel& strip, uint32_t frame);
 uint16_t duel(Adafruit_NeoPixel& strip, uint32_t frame);
+uint16_t neon(Adafruit_NeoPixel& strip, uint32_t frame);
