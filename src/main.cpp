@@ -26,7 +26,7 @@ void setup() {
     delay(1000);  // blocking is fine here: the runner has not started yet
   }
 
-  runner.play(duel);
+  runner.play(neon);
 }
 
 void loop() {
